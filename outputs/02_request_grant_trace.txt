@@ -1,0 +1,132 @@
+RGE REPLICATION REQUEST AND GRANT TRACE
+
+Queue rule: the deliverable request at the front of the queue has the highest service precedence.
+
+MH2 sends req(MH2, 1) to local MSS MSS1 as request E1_MH2_C1.
+MSS1 starts the two-phase ordering protocol for E1_MH2_C1.
+MSS1 sends a copy of E1_MH2_C1 to MSS1; MSS1 marks it undeliverable and proposes temporary priority 1.
+MSS1 sends a copy of E1_MH2_C1 to MSS2; MSS2 marks it undeliverable and proposes temporary priority 1.
+MSS1 sends a copy of E1_MH2_C1 to MSS3; MSS3 marks it undeliverable and proposes temporary priority 1.
+MSS1 sends a copy of E1_MH2_C1 to MSS4; MSS4 marks it undeliverable and proposes temporary priority 1.
+MSS1 collects temporary priorities {'MSS1': 1, 'MSS2': 1, 'MSS3': 1, 'MSS4': 1} and chooses final priority 1 for E1_MH2_C1.
+MSS1 updates E1_MH2_C1 to deliverable with final priority 1 and resorts its delivery queue.
+MSS2 updates E1_MH2_C1 to deliverable with final priority 1 and resorts its delivery queue.
+MSS3 updates E1_MH2_C1 to deliverable with final priority 1 and resorts its delivery queue.
+MSS4 updates E1_MH2_C1 to deliverable with final priority 1 and resorts its delivery queue.
+
+MH1 sends req(MH1, 1) to local MSS MSS1 as request E2_MH1_C1.
+MSS1 starts the two-phase ordering protocol for E2_MH1_C1.
+MSS1 sends a copy of E2_MH1_C1 to MSS1; MSS1 marks it undeliverable and proposes temporary priority 2.
+MSS1 sends a copy of E2_MH1_C1 to MSS2; MSS2 marks it undeliverable and proposes temporary priority 2.
+MSS1 sends a copy of E2_MH1_C1 to MSS3; MSS3 marks it undeliverable and proposes temporary priority 2.
+MSS1 sends a copy of E2_MH1_C1 to MSS4; MSS4 marks it undeliverable and proposes temporary priority 2.
+MSS1 collects temporary priorities {'MSS1': 2, 'MSS2': 2, 'MSS3': 2, 'MSS4': 2} and chooses final priority 2 for E2_MH1_C1.
+MSS1 updates E2_MH1_C1 to deliverable with final priority 2 and resorts its delivery queue.
+MSS2 updates E2_MH1_C1 to deliverable with final priority 2 and resorts its delivery queue.
+MSS3 updates E2_MH1_C1 to deliverable with final priority 2 and resorts its delivery queue.
+MSS4 updates E2_MH1_C1 to deliverable with final priority 2 and resorts its delivery queue.
+
+MH5 sends req(MH5, 1) to local MSS MSS2 as request E3_MH5_C1.
+MSS2 starts the two-phase ordering protocol for E3_MH5_C1.
+MSS2 sends a copy of E3_MH5_C1 to MSS1; MSS1 marks it undeliverable and proposes temporary priority 3.
+MSS2 sends a copy of E3_MH5_C1 to MSS2; MSS2 marks it undeliverable and proposes temporary priority 3.
+MSS2 sends a copy of E3_MH5_C1 to MSS3; MSS3 marks it undeliverable and proposes temporary priority 3.
+MSS2 sends a copy of E3_MH5_C1 to MSS4; MSS4 marks it undeliverable and proposes temporary priority 3.
+MSS2 collects temporary priorities {'MSS1': 3, 'MSS2': 3, 'MSS3': 3, 'MSS4': 3} and chooses final priority 3 for E3_MH5_C1.
+MSS1 updates E3_MH5_C1 to deliverable with final priority 3 and resorts its delivery queue.
+MSS2 updates E3_MH5_C1 to deliverable with final priority 3 and resorts its delivery queue.
+MSS3 updates E3_MH5_C1 to deliverable with final priority 3 and resorts its delivery queue.
+MSS4 updates E3_MH5_C1 to deliverable with final priority 3 and resorts its delivery queue.
+
+MH6 sends req(MH6, 1) to local MSS MSS2 as request E4_MH6_C1.
+MSS2 starts the two-phase ordering protocol for E4_MH6_C1.
+MSS2 sends a copy of E4_MH6_C1 to MSS1; MSS1 marks it undeliverable and proposes temporary priority 4.
+MSS2 sends a copy of E4_MH6_C1 to MSS2; MSS2 marks it undeliverable and proposes temporary priority 4.
+MSS2 sends a copy of E4_MH6_C1 to MSS3; MSS3 marks it undeliverable and proposes temporary priority 4.
+MSS2 sends a copy of E4_MH6_C1 to MSS4; MSS4 marks it undeliverable and proposes temporary priority 4.
+MSS2 collects temporary priorities {'MSS1': 4, 'MSS2': 4, 'MSS3': 4, 'MSS4': 4} and chooses final priority 4 for E4_MH6_C1.
+MSS1 updates E4_MH6_C1 to deliverable with final priority 4 and resorts its delivery queue.
+MSS2 updates E4_MH6_C1 to deliverable with final priority 4 and resorts its delivery queue.
+MSS3 updates E4_MH6_C1 to deliverable with final priority 4 and resorts its delivery queue.
+MSS4 updates E4_MH6_C1 to deliverable with final priority 4 and resorts its delivery queue.
+
+MH8 sends req(MH8, 1) to local MSS MSS3 as request E5_MH8_C1.
+MSS3 starts the two-phase ordering protocol for E5_MH8_C1.
+MSS3 sends a copy of E5_MH8_C1 to MSS1; MSS1 marks it undeliverable and proposes temporary priority 5.
+MSS3 sends a copy of E5_MH8_C1 to MSS2; MSS2 marks it undeliverable and proposes temporary priority 5.
+MSS3 sends a copy of E5_MH8_C1 to MSS3; MSS3 marks it undeliverable and proposes temporary priority 5.
+MSS3 sends a copy of E5_MH8_C1 to MSS4; MSS4 marks it undeliverable and proposes temporary priority 5.
+MSS3 collects temporary priorities {'MSS1': 5, 'MSS2': 5, 'MSS3': 5, 'MSS4': 5} and chooses final priority 5 for E5_MH8_C1.
+MSS1 updates E5_MH8_C1 to deliverable with final priority 5 and resorts its delivery queue.
+MSS2 updates E5_MH8_C1 to deliverable with final priority 5 and resorts its delivery queue.
+MSS3 updates E5_MH8_C1 to deliverable with final priority 5 and resorts its delivery queue.
+MSS4 updates E5_MH8_C1 to deliverable with final priority 5 and resorts its delivery queue.
+
+MH7 sends req(MH7, 1) to local MSS MSS3 as request E6_MH7_C1.
+MSS3 starts the two-phase ordering protocol for E6_MH7_C1.
+MSS3 sends a copy of E6_MH7_C1 to MSS1; MSS1 marks it undeliverable and proposes temporary priority 6.
+MSS3 sends a copy of E6_MH7_C1 to MSS2; MSS2 marks it undeliverable and proposes temporary priority 6.
+MSS3 sends a copy of E6_MH7_C1 to MSS3; MSS3 marks it undeliverable and proposes temporary priority 6.
+MSS3 sends a copy of E6_MH7_C1 to MSS4; MSS4 marks it undeliverable and proposes temporary priority 6.
+MSS3 collects temporary priorities {'MSS1': 6, 'MSS2': 6, 'MSS3': 6, 'MSS4': 6} and chooses final priority 6 for E6_MH7_C1.
+MSS1 updates E6_MH7_C1 to deliverable with final priority 6 and resorts its delivery queue.
+MSS2 updates E6_MH7_C1 to deliverable with final priority 6 and resorts its delivery queue.
+MSS3 updates E6_MH7_C1 to deliverable with final priority 6 and resorts its delivery queue.
+MSS4 updates E6_MH7_C1 to deliverable with final priority 6 and resorts its delivery queue.
+
+MH11 sends req(MH11, 1) to local MSS MSS4 as request E7_MH11_C1.
+MSS4 starts the two-phase ordering protocol for E7_MH11_C1.
+MSS4 sends a copy of E7_MH11_C1 to MSS1; MSS1 marks it undeliverable and proposes temporary priority 7.
+MSS4 sends a copy of E7_MH11_C1 to MSS2; MSS2 marks it undeliverable and proposes temporary priority 7.
+MSS4 sends a copy of E7_MH11_C1 to MSS3; MSS3 marks it undeliverable and proposes temporary priority 7.
+MSS4 sends a copy of E7_MH11_C1 to MSS4; MSS4 marks it undeliverable and proposes temporary priority 7.
+MSS4 collects temporary priorities {'MSS1': 7, 'MSS2': 7, 'MSS3': 7, 'MSS4': 7} and chooses final priority 7 for E7_MH11_C1.
+MSS1 updates E7_MH11_C1 to deliverable with final priority 7 and resorts its delivery queue.
+MSS2 updates E7_MH11_C1 to deliverable with final priority 7 and resorts its delivery queue.
+MSS3 updates E7_MH11_C1 to deliverable with final priority 7 and resorts its delivery queue.
+MSS4 updates E7_MH11_C1 to deliverable with final priority 7 and resorts its delivery queue.
+
+MH10 sends req(MH10, 1) to local MSS MSS4 as request E8_MH10_C1.
+MSS4 starts the two-phase ordering protocol for E8_MH10_C1.
+MSS4 sends a copy of E8_MH10_C1 to MSS1; MSS1 marks it undeliverable and proposes temporary priority 8.
+MSS4 sends a copy of E8_MH10_C1 to MSS2; MSS2 marks it undeliverable and proposes temporary priority 8.
+MSS4 sends a copy of E8_MH10_C1 to MSS3; MSS3 marks it undeliverable and proposes temporary priority 8.
+MSS4 sends a copy of E8_MH10_C1 to MSS4; MSS4 marks it undeliverable and proposes temporary priority 8.
+MSS4 collects temporary priorities {'MSS1': 8, 'MSS2': 8, 'MSS3': 8, 'MSS4': 8} and chooses final priority 8 for E8_MH10_C1.
+MSS1 updates E8_MH10_C1 to deliverable with final priority 8 and resorts its delivery queue.
+MSS2 updates E8_MH10_C1 to deliverable with final priority 8 and resorts its delivery queue.
+MSS3 updates E8_MH10_C1 to deliverable with final priority 8 and resorts its delivery queue.
+MSS4 updates E8_MH10_C1 to deliverable with final priority 8 and resorts its delivery queue.
+
+Token arrives at MSS1.
+MSS1 serves E1_MH2_C1 because it is deliverable, local, and h_count=1 matches the current counter.
+MH2 uses the token and sends release(MH2, 1) to MSS1.
+MSS1 broadcasts delete(MH2, 1) for E1_MH2_C1 to MSS1; MSS1 deletes the request from its queue.
+MSS1 broadcasts delete(MH2, 1) for E1_MH2_C1 to MSS2; MSS2 deletes the request from its queue.
+MSS1 broadcasts delete(MH2, 1) for E1_MH2_C1 to MSS3; MSS3 deletes the request from its queue.
+MSS1 broadcasts delete(MH2, 1) for E1_MH2_C1 to MSS4; MSS4 deletes the request from its queue.
+
+Token arrives at MSS2.
+MSS2 serves E3_MH5_C1 because it is deliverable, local, and h_count=1 matches the current counter.
+MH5 uses the token and sends release(MH5, 1) to MSS2.
+MSS2 broadcasts delete(MH5, 1) for E3_MH5_C1 to MSS1; MSS1 deletes the request from its queue.
+MSS2 broadcasts delete(MH5, 1) for E3_MH5_C1 to MSS2; MSS2 deletes the request from its queue.
+MSS2 broadcasts delete(MH5, 1) for E3_MH5_C1 to MSS3; MSS3 deletes the request from its queue.
+MSS2 broadcasts delete(MH5, 1) for E3_MH5_C1 to MSS4; MSS4 deletes the request from its queue.
+
+Token arrives at MSS3.
+MSS3 serves E5_MH8_C1 because it is deliverable, local, and h_count=1 matches the current counter.
+MH8 uses the token and sends release(MH8, 1) to MSS3.
+MSS3 broadcasts delete(MH8, 1) for E5_MH8_C1 to MSS1; MSS1 deletes the request from its queue.
+MSS3 broadcasts delete(MH8, 1) for E5_MH8_C1 to MSS2; MSS2 deletes the request from its queue.
+MSS3 broadcasts delete(MH8, 1) for E5_MH8_C1 to MSS3; MSS3 deletes the request from its queue.
+MSS3 broadcasts delete(MH8, 1) for E5_MH8_C1 to MSS4; MSS4 deletes the request from its queue.
+
+Token arrives at MSS4.
+MSS4 serves E7_MH11_C1 because it is deliverable, local, and h_count=1 matches the current counter.
+MH11 uses the token and sends release(MH11, 1) to MSS4.
+MSS4 broadcasts delete(MH11, 1) for E7_MH11_C1 to MSS1; MSS1 deletes the request from its queue.
+MSS4 broadcasts delete(MH11, 1) for E7_MH11_C1 to MSS2; MSS2 deletes the request from its queue.
+MSS4 broadcasts delete(MH11, 1) for E7_MH11_C1 to MSS3; MSS3 deletes the request from its queue.
+MSS4 broadcasts delete(MH11, 1) for E7_MH11_C1 to MSS4; MSS4 deletes the request from its queue.
+

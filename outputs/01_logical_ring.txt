@@ -1,0 +1,24 @@
+RGE REPLICATION TOKEN-RING SCHEME
+
+Reference pages used from token-ring.pdf: 34, 35, 36, 37, 38
+
+Logical MSS ring:
+MSS1 -> MSS2 -> MSS3 -> MSS4 -> MSS1
+
+Cells and resident MHs:
+MSS1: MH1, MH2, MH3
+MSS2: MH4, MH5, MH6
+MSS3: MH7, MH8, MH9
+MSS4: MH10, MH11, MH12
+
+Priority interpretation:
+Smaller final priority number means earlier global order and therefore higher service precedence at the queue front.
+
+Protocol alignment:
+1. MH sends req(h, h_count) to its local MSS.
+2. The local MSS sends a copy of the request to all MSSs.
+3. Each MSS first marks the request as undeliverable and assigns a temporary priority.
+4. The local MSS chooses the maximum temporary priority as the final priority.
+5. All MSSs update the request to deliverable and reorder their delivery queues.
+6. When the token reaches an MSS, it may serve the highest-priority deliverable local request.
+7. On release(h, h_count), the local MSS broadcasts delete(h, h_count) to all MSSs.
