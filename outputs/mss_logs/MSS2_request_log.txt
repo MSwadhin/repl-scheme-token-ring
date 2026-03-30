@@ -2,7 +2,11 @@ REQUEST LOG FOR MSS2
 
 Smaller priority number means earlier global order.
 
-E2_MH1_C1: mh=MH1, local_mss=MSS1, h_count=1, tag=deliverable, priority=2, state=pending
-E4_MH6_C1: mh=MH6, local_mss=MSS2, h_count=1, tag=deliverable, priority=4, state=pending
-E6_MH7_C1: mh=MH7, local_mss=MSS3, h_count=1, tag=deliverable, priority=6, state=pending
-E8_MH10_C1: mh=MH10, local_mss=MSS4, h_count=1, tag=deliverable, priority=8, state=pending
+E1_MH2_C1: mh=MH2, local_mss=MSS1, h_count=1, tag=deliverable, priority=1, state=deleted
+E2_MH1_C2: mh=MH1, local_mss=MSS1, h_count=2, tag=deliverable, priority=2, state=deliverable
+E3_MH5_C3: mh=MH5, local_mss=MSS2, h_count=3, tag=deliverable, priority=3, state=deleted
+E4_MH6_C2: mh=MH6, local_mss=MSS2, h_count=2, tag=deliverable, priority=4, state=deliverable
+E5_MH8_C1: mh=MH8, local_mss=MSS3, h_count=1, tag=deliverable, priority=5, state=deleted
+E6_MH7_C4: mh=MH7, local_mss=MSS3, h_count=4, tag=deliverable, priority=6, state=deliverable
+E7_MH11_C2: mh=MH11, local_mss=MSS4, h_count=2, tag=deliverable, priority=7, state=deleted
+E8_MH10_C5: mh=MH10, local_mss=MSS4, h_count=5, tag=deliverable, priority=8, state=deliverable

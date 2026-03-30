@@ -1,7 +1,5 @@
 RGE REPLICATION TOKEN-RING SCHEME
 
-Reference pages used from token-ring.pdf: 34, 35, 36, 37, 38
-
 Logical MSS ring:
 MSS1 -> MSS2 -> MSS3 -> MSS4 -> MSS1
 

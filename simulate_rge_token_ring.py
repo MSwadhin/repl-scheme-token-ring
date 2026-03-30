@@ -41,8 +41,6 @@ def write_ring_view(output_dir, scenario):
     lines = [
         "RGE REPLICATION TOKEN-RING SCHEME",
         "",
-        f"Reference pages used from token-ring.pdf: {', '.join(map(str, scenario['reference_pages']))}",
-        "",
         "Logical MSS ring:",
         " -> ".join(scenario["logical_ring"] + [scenario["logical_ring"][0]]),
         "",
@@ -83,12 +81,12 @@ def write_trace(output_dir, trace_lines):
     write_text(output_dir / "02_request_grant_trace.txt", lines)
 
 
-def write_mss_logs(output_dir, logical_ring, delivery_queues):
+def write_mss_logs(output_dir, logical_ring, request_logs):
     for mss_id in logical_ring:
         lines = [f"REQUEST LOG FOR {mss_id}", ""]
         lines.append("Smaller priority number means earlier global order.")
         lines.append("")
-        for request in sort_queue(delivery_queues[mss_id]):
+        for request in sort_queue(request_logs[mss_id]):
             lines.append(format_request_line(request))
         write_text(output_dir / "mss_logs" / f"{mss_id}_request_log.txt", lines)
 
@@ -139,6 +137,7 @@ def simulate(input_path, output_dir):
     logical_ring = scenario["logical_ring"]
     mh_state = {entry["mh_id"]: deepcopy(entry) for entry in scenario["mh_state"]}
     delivery_queues = {mss_id: [] for mss_id in logical_ring}
+    request_logs = {mss_id: [] for mss_id in logical_ring}
     trace_lines = []
 
     ensure_output_dirs(output_dir)
@@ -167,11 +166,19 @@ def simulate(input_path, output_dir):
         trace_lines.append(
             f"{local_mss} starts the two-phase ordering protocol for {request_id}."
         )
+        other_msss = [mss_id for mss_id in logical_ring if mss_id != local_mss]
+        trace_lines.append(
+            f"{local_mss} forwards {request_id} to all other MSSs: {', '.join(other_msss)}."
+        )
 
         temp_priorities = {}
         for mss_id in logical_ring:
             highest = max(
-                (req["priority"] for req in delivery_queues[mss_id] if req["state"] == "pending"),
+                (
+                    req["priority"]
+                    for req in delivery_queues[mss_id]
+                    if req["state"] in {"queued", "deliverable"}
+                ),
                 default=0,
             )
             temp_priority = highest + 1
@@ -184,9 +191,10 @@ def simulate(input_path, output_dir):
                 "h_count": h_count,
                 "tag": "undeliverable",
                 "priority": temp_priority,
-                "state": "pending",
+                "state": "queued",
             }
             delivery_queues[mss_id].append(replica)
+            request_logs[mss_id].append(replica)
 
             trace_lines.append(
                 f"{local_mss} sends a copy of {request_id} to {mss_id}; "
@@ -204,6 +212,7 @@ def simulate(input_path, output_dir):
                 if req["request_id"] == request_id:
                     req["priority"] = final_priority
                     req["tag"] = "deliverable"
+                    req["state"] = "deliverable"
             delivery_queues[mss_id] = sort_queue(delivery_queues[mss_id])
             trace_lines.append(
                 f"{mss_id} updates {request_id} to deliverable with final priority {final_priority} "
@@ -223,6 +232,13 @@ def simulate(input_path, output_dir):
         served = None
 
         trace_lines.append(f"Token arrives at {mss_id}.")
+        local_candidates = [
+            req
+            for req in sort_queue(delivery_queues[mss_id])
+            if req["tag"] == "deliverable"
+            and req["local_mss"] == mss_id
+            and req["h_count"] == mh_state[req["mh_id"]]["h_count"]
+        ]
 
         for request in sort_queue(delivery_queues[mss_id]):
             is_local = request["local_mss"] == mss_id
@@ -231,9 +247,17 @@ def simulate(input_path, output_dir):
             if request["tag"] == "deliverable" and is_local and count_matches:
                 served = deepcopy(request)
                 served["state"] = "served"
+                if local_candidates:
+                    candidate_summary = ", ".join(
+                        f"{req['request_id']}({req['mh_id']}, priority={req['priority']})"
+                        for req in local_candidates
+                    )
+                    trace_lines.append(
+                        f"Deliverable requests in cell {mss_id}: {candidate_summary}."
+                    )
                 trace_lines.append(
-                    f"{mss_id} serves {request['request_id']} because it is deliverable, local, "
-                    f"and h_count={request['h_count']} matches the current counter."
+                    f"{mss_id} grants the token to {request['mh_id']} for {request['request_id']} "
+                    f"because it has the highest-priority request in cell {mss_id}."
                 )
                 trace_lines.append(
                     f"{request['mh_id']} uses the token and sends release({request['mh_id']}, {request['h_count']}) "
@@ -253,6 +277,9 @@ def simulate(input_path, output_dir):
 
         delete_message = f"delete({served['mh_id']}, {served['h_count']})"
         for replica_mss in logical_ring:
+            for req in request_logs[replica_mss]:
+                if req["request_id"] == served["request_id"]:
+                    req["state"] = "deleted"
             delivery_queues[replica_mss] = [
                 req
                 for req in delivery_queues[replica_mss]
@@ -273,7 +300,7 @@ def simulate(input_path, output_dir):
         trace_lines.append("")
 
     write_trace(output_dir, trace_lines)
-    write_mss_logs(output_dir, logical_ring, delivery_queues)
+    write_mss_logs(output_dir, logical_ring, request_logs)
     write_queue_snapshots(output_dir, logical_ring, queue_snapshots)
     write_index(output_dir)
 
